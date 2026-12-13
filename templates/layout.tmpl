@@ -1,0 +1,32 @@
+{{ define "layout" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="wrapper">
+    <header>
+        <h1>IJvadeli</h1>
+
+        <nav>
+            {{ range .Pages }}
+                <a href="{{ .URL }}">{{ .Title }}</a>
+            {{ end }}
+        </nav>
+    </header>
+
+    <main>
+        {{ template "content" . }}
+    </main>
+
+    <footer>
+        <p>Contact me at idhvandelindt@gmail.com</p>
+    </footer>
+    </div>
+</body>
+</html>
+{{ end }}

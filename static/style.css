@@ -1,0 +1,32 @@
+/* --- Layout/global styling ---*/
+body {
+    text-align: center;
+}
+
+p {
+    line-height: 150%;
+}
+
+#wrapper {
+    max-width: 700px;
+    width: 100%;
+    margin: auto;
+}
+
+main p {
+    text-align: left;
+}
+
+/* --- Table styling --- */
+table {
+    width: 100%;
+    text-align: center;
+}
+
+th, td {
+    padding: 5px;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
