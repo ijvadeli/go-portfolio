@@ -22,7 +22,7 @@ type Data struct {
 // Define all pages using the Page struct
 var pages = []Page{
 	{Title: "Home", URL: "/", File: "home.tmpl"},
-	{Title: "AI Statement", URL: "/ai-notice", File: "ai-notice.tmpl"},
+	{Title: "Opinion AI", URL: "/opinion-ai", File: "opinion-ai.tmpl"},
 }
 
 // Function to render pages using the Page struct
@@ -30,12 +30,22 @@ func renderPage(w http.ResponseWriter, page Page) {
 	// Parse needed files that will be used on the site
 	tmpl, err := template.ParseFiles(
 		"templates/layout.tmpl",
+		"templates/logo.tmpl",
 		"templates/pages/"+page.File,
 	)
 
 	// Give error when page doesn't exist
 	if err != nil {
 		http.Error(w, "Template error", 500)
+		log.Println(err)
+		return
+	}
+
+	// Parse all component templates
+	tmpl, err = tmpl.ParseGlob("templates/components/*.tmpl")
+
+	if err != nil {
+		http.Error(w, "Component template error", 500)
 		log.Println(err)
 		return
 	}

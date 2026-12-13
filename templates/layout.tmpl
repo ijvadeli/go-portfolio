@@ -9,23 +9,15 @@
 </head>
 <body>
     <div id="wrapper">
-    <header>
-        <h1>IJvadeli</h1>
 
-        <nav>
-            {{ range .Pages }}
-                <a href="{{ .URL }}">{{ .Title }}</a>
-            {{ end }}
-        </nav>
-    </header>
+        {{ template "header" . }}
 
-    <main>
-        {{ template "content" . }}
-    </main>
+        <main>
+            {{ template "content" . }}
+        </main>
 
-    <footer>
-        <p>Contact me at idhvandelindt@gmail.com</p>
-    </footer>
+        {{ template "footer" . }}
+
     </div>
 </body>
 </html>

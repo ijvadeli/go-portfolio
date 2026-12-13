@@ -1,10 +1,15 @@
+/* --- Global styling variables --*/
+:root {
+    --regular-line-height: 150%;
+}
+
 /* --- Layout/global styling ---*/
 body {
     text-align: center;
 }
 
 p {
-    line-height: 150%;
+    line-height: var(--regular-line-height);
 }
 
 #wrapper {
@@ -17,10 +22,17 @@ main p {
     text-align: left;
 }
 
+nav {
+    display: inline-flex;
+    gap: 8px;
+    line-height: var(--regular-line-height);
+}
+
 /* --- Table styling --- */
 table {
     width: 100%;
     text-align: center;
+    line-height: var(--regular-line-height);
 }
 
 th, td {

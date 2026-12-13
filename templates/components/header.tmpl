@@ -1,0 +1,13 @@
+{{ define "header" }}
+<header>
+    {{ template "logo" }}
+    <h1>IJvadeli</h1>
+    <p>Software Developer & Computer Enthusiast</p>
+
+    <nav>
+        {{ range .Pages }}
+            <a href="{{ .URL }}">{{ .Title }}</a>
+        {{ end }}
+    </nav>
+</header>
+{{ end }}
