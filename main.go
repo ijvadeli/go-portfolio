@@ -22,6 +22,7 @@ type Data struct {
 // Define all pages using the Page struct
 var pages = []Page{
 	{Title: "Home", URL: "/", File: "home.tmpl"},
+	{Title: "Contact", URL: "/contact", File: "contact.tmpl"},
 	{Title: "Opinion AI", URL: "/opinion-ai", File: "opinion-ai.tmpl"},
 }
 
@@ -30,7 +31,6 @@ func renderPage(w http.ResponseWriter, page Page) {
 	// Parse needed files that will be used on the site
 	tmpl, err := template.ParseFiles(
 		"templates/layout.tmpl",
-		"templates/logo.tmpl",
 		"templates/pages/"+page.File,
 	)
 
@@ -80,7 +80,7 @@ func main() {
 		})
 	}
 
-	// Handle the pages from static directory
+	// Handle the content from static directory
 	http.Handle("/static/", http.StripPrefix(
 		"/static", http.FileServer(http.Dir("static")),
 	))
