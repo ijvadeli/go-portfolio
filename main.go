@@ -13,17 +13,35 @@ type Page struct {
 	File  string
 }
 
+// Project struct for work page with projects with links
+type Project struct {
+	Title      string
+	WebsiteURL string
+	SourceURL  string
+}
+
 // Define the data that will be used
 type Data struct {
-	Title string
-	Pages []Page
+	Title    string
+	Pages    []Page
+	Projects []Project
 }
 
 // Define all pages using the Page struct
 var pages = []Page{
 	{Title: "Home", URL: "/", File: "home.tmpl"},
+	{Title: "Work", URL: "/work", File: "work.tmpl"},
 	{Title: "Contact", URL: "/contact", File: "contact.tmpl"},
 	{Title: "Opinion AI", URL: "/opinion-ai", File: "opinion-ai.tmpl"},
+}
+
+// Define all projects in slice
+var projects = []Project{
+	{
+		Title:      "Chatsy",
+		WebsiteURL: "https://next-js-15-chatsy.vercel.app/",
+		SourceURL:  "https://github.com/ijvadeli/NextJS15-Chatsy",
+	},
 }
 
 // Function to render pages using the Page struct
@@ -52,8 +70,9 @@ func renderPage(w http.ResponseWriter, page Page) {
 
 	// Create data from data struct that uses the page struct
 	data := Data{
-		Title: page.Title,
-		Pages: pages,
+		Title:    page.Title,
+		Pages:    pages,
+		Projects: projects,
 	}
 
 	// Error handling

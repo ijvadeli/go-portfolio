@@ -1,0 +1,17 @@
+{{ define "content" }}
+<h2>Work</h2>
+
+<p>
+I worked on a ton of marketing landing pages during my internship at <a href="https://www.teqqed.com/" target="_blank">Teqqed</a>, and used modern frameworks like Astro, Vite and Next.js. Most of these projects are closed source and unavailable right now, since I mainly build prototype pages.
+</p>
+
+<h3>List of available projects with source code</h3>
+<ul>
+    {{ range .Projects }}
+        <li>
+            <a href="{{ .WebsiteURL }}" target="_blank">{{ .Title }}</a>
+            <a href="{{ .SourceURL }}" target="_blank">Source Code</a>
+        </li>
+    {{ end }}
+<ul>
+{{ end }}

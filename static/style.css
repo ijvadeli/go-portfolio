@@ -1,11 +1,16 @@
 /* --- Global styling variables --*/
 :root {
     --regular-line-height: 150%;
+    --large-line-height: 175%;
 }
 
 /* --- Layout/global styling ---*/
 p {
     line-height: var(--regular-line-height);
+}
+
+a {
+    color: #1d4ed8;
 }
 
 #wrapper {
@@ -25,7 +30,19 @@ nav {
 }
 
 ul {
-    line-height: var(--regular-line-height);
+    line-height: var(--large-line-height);
+}
+
+/* --- Footer styling --- */
+footer {
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footerimage {
+    height: 100%;
 }
 
 /* --- Table styling --- */
