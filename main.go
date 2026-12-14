@@ -38,9 +38,17 @@ var pages = []Page{
 // Define all projects in slice
 var projects = []Project{
 	{
-		Title:      "Chatsy",
+		Title:      "Chatsy (Marketing page prototype)",
 		WebsiteURL: "https://next-js-15-chatsy.vercel.app/",
 		SourceURL:  "https://github.com/ijvadeli/NextJS15-Chatsy",
+	},
+	{
+		Title:      "Kivo (Note taking app)",
+		WebsiteURL: "https://github.com/ijvadeli/Kivo",
+	},
+	{
+		Title:      "GitHub user activity tool",
+		WebsiteURL: "https://github.com/ijvadeli/github-user-activity",
 	},
 }
 
