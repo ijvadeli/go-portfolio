@@ -1,16 +1,46 @@
-/* --- Global styling variables --*/
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+/*--- Global styling variables ---*/
 :root {
     --regular-line-height: 150%;
-    --large-line-height: 180%;
+    --large-line-height: 175%;
+
+    --background-color: #121212;
+    --primary-color: #F5F5F5;
+    --secondary-color: #7AA2F7;
+
+    --small-gap: 8px;
+    --medium-gap: 16px;
+    --large-gap: 32px;
+
+    --small-font-size: 16px;
+    --default-font-size: 18px;
+
+    --font-primary: "Libertinus Serif", serif;
 }
 
-/* --- Layout/global styling ---*/
+/*--- Layout/global styling ---*/
+body {
+    font-family: var(--font-primary);
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    font-size: var(--default-font-size);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: var(--large-gap);
+}
+
 p {
     line-height: var(--regular-line-height);
 }
 
+small {
+    font-family: var(--small-font-size);
+}
+
 a {
-    color: #1d4ed8;
+    color: var(--secondary-color);
 }
 
 #wrapper {
@@ -21,7 +51,8 @@ a {
 
 nav {
     display: inline-flex;
-    gap: 8px;
+    gap: var(--medium-gap);
+    margin: var(--small-gap) 0px;
 }
 
 .image {
@@ -33,19 +64,19 @@ ul {
     line-height: var(--large-line-height);
 }
 
-/* --- Footer styling --- */
+/*--- Footer styling ---*/
 footer {
-    height: 50px;
+    height: 60px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--small-gap);
 }
 
 .footerimage {
     height: 100%;
 }
 
-/* --- Table styling --- */
+/*--- Table styling ---*/
 table {
     width: 100%;
     text-align: center;
@@ -53,9 +84,10 @@ table {
 }
 
 th, td {
-    padding: 5px;
+    padding: var(--small-gap);
 }
 
 table, th, td {
-    border: 1px solid black;
+    border: 1px solid var(--primary-color);
+    border-collapse: collapse;
 }

@@ -20,18 +20,27 @@ type Project struct {
 	SourceURL  string
 }
 
+// Resource struct for resources with names and links
+type Resource struct {
+	Title     string
+	SourceURL string
+}
+
 // Define the data that will be used
 type Data struct {
-	Title    string
-	Pages    []Page
-	Projects []Project
+	Title     string
+	Pages     []Page
+	Projects  []Project
+	Resources []Resource
 }
 
 // Define all pages using the Page struct
 var pages = []Page{
 	{Title: "Home", URL: "/", File: "home.tmpl"},
+	{Title: "About", URL: "/about", File: "about.tmpl"},
 	{Title: "Work", URL: "/work", File: "work.tmpl"},
 	{Title: "Contact", URL: "/contact", File: "contact.tmpl"},
+	{Title: "Resources", URL: "/resources", File: "resources.tmpl"},
 	{Title: "Opinion AI", URL: "/opinion-ai", File: "opinion-ai.tmpl"},
 }
 
@@ -49,6 +58,14 @@ var projects = []Project{
 	{
 		Title:      "GitHub user activity tool",
 		WebsiteURL: "https://github.com/ijvadeli/github-user-activity",
+	},
+}
+
+// Define all resources in slice
+var resources = []Resource{
+	{
+		Title:     "Linux Dotfiles",
+		SourceURL: "https://github.com/ijvadeli/dotfiles-idh",
 	},
 }
 
@@ -76,11 +93,12 @@ func renderPage(w http.ResponseWriter, page Page) {
 		return
 	}
 
-	// Create data from data struct that uses the page struct
+	// Create data from data struct
 	data := Data{
-		Title:    page.Title,
-		Pages:    pages,
-		Projects: projects,
+		Title:     page.Title,
+		Pages:     pages,
+		Projects:  projects,
+		Resources: resources,
 	}
 
 	// Error handling

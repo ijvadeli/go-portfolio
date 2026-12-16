@@ -1,0 +1,17 @@
+{{ define "content" }}
+
+<h2>Resources</h2>
+
+<p>
+A list of programs I use, or created myself that you too can use for free.
+</p>
+
+<ul>
+    {{ range .Resources }}
+        <li>
+            <a href="{{ .SourceURL }}" target="_blank">{{ .Title }}</a>
+        </li>
+    {{ end }}
+</ul>
+
+{{ end }}
