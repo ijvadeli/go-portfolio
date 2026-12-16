@@ -8,5 +8,11 @@
             <a href="{{ .URL }}">{{ .Title }}</a>
         {{ end }}
     </nav>
+    <br>
+    <nav>
+        {{ range .SecondaryPages }}
+            <a href="{{ .URL }}">{{ .Title }}</a>
+        {{ end }}
+    </nav>
 </header>
 {{ end }}

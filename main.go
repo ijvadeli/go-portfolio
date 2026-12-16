@@ -1,9 +1,11 @@
 package main
 
 import (
+	"fmt"
 	"html/template"
 	"log"
 	"net/http"
+	"time"
 )
 
 // Define a struct with the page contents
@@ -26,22 +28,19 @@ type Resource struct {
 	SourceURL string
 }
 
-// Define the data that will be used
-type Data struct {
-	Title     string
-	Pages     []Page
-	Projects  []Project
-	Resources []Resource
-}
-
 // Define all pages using the Page struct
 var pages = []Page{
 	{Title: "Home", URL: "/", File: "home.tmpl"},
 	{Title: "About", URL: "/about", File: "about.tmpl"},
 	{Title: "Work", URL: "/work", File: "work.tmpl"},
 	{Title: "Contact", URL: "/contact", File: "contact.tmpl"},
+}
+
+// Define secondary pages\
+var secondaryPages = []Page{
 	{Title: "Resources", URL: "/resources", File: "resources.tmpl"},
 	{Title: "Opinion AI", URL: "/opinion-ai", File: "opinion-ai.tmpl"},
+	{Title: "Source Code", URL: "/source-code", File: "sourcecode.tmpl"},
 }
 
 // Define all projects in slice
@@ -67,6 +66,15 @@ var resources = []Resource{
 		Title:     "Linux Dotfiles",
 		SourceURL: "https://github.com/ijvadeli/dotfiles-idh",
 	},
+}
+
+// Define the data that will be used
+type Data struct {
+	Title          string
+	Pages          []Page
+	SecondaryPages []Page
+	Projects       []Project
+	Resources      []Resource
 }
 
 // Function to render pages using the Page struct
@@ -95,10 +103,11 @@ func renderPage(w http.ResponseWriter, page Page) {
 
 	// Create data from data struct
 	data := Data{
-		Title:     page.Title,
-		Pages:     pages,
-		Projects:  projects,
-		Resources: resources,
+		Title:          page.Title,
+		Pages:          pages,
+		SecondaryPages: secondaryPages,
+		Projects:       projects,
+		Resources:      resources,
 	}
 
 	// Error handling
@@ -110,8 +119,11 @@ func renderPage(w http.ResponseWriter, page Page) {
 }
 
 func main() {
+	// Create a var for all pages so loop doesnt have to be duplicated
+
+	allPages := append(pages, secondaryPages...)
 	// Loop that goes through all pages in the pages slice
-	for _, page := range pages {
+	for _, page := range allPages {
 		p := page
 
 		// HandleFunc for each page
@@ -130,7 +142,16 @@ func main() {
 		"/static", http.FileServer(http.Dir("static")),
 	))
 
-	// Where server is running
-	log.Println("Server running on port 8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	// Create explicit http server for safety
+	server := &http.Server{
+		Addr:              ":8080",
+		Handler:           nil,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      10 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		ReadHeaderTimeout: 5 * time.Second,
+	}
+
+	fmt.Println("Hosting on port http://localhost:8080/")
+	log.Fatal(server.ListenAndServe())
 }
